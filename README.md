@@ -1,24 +1,28 @@
 # Single-cell transcriptomics
 
-**Can expression profiles separate three simulated neural cell types?**
+**Does choosing ten clusters recover ten reference labels?**
 
-**560 of 600 cells** passed the depth filter. The adjusted Rand index was 0.952 and eight cells received the wrong marker label. The cluster map shows why a two-dimensional view alone is insufficient.
+Ten clusters gave an adjusted Rand index of **0.488**. Nine clusters gave **0.603**. Matching the number of reference labels did not maximize agreement.
 
-![Can expression profiles separate three simulated neural cell types? Synthetic demonstration.](figure.png)
+![Does choosing ten clusters recover ten reference labels?](figure.png)
 
-## Approach
+[Notebook](walkthrough.ipynb) · [Analysis](analysis.py) · [Tests](test_analysis.py) · [Input](data.csv) · [Results](results.csv)
 
-Filter cells below 60 counts. Use Scanpy for total-count normalization to 10,000 and log transformation. Apply PCA and fit k-means to ten components. Annotate clusters by their strongest mean marker set, then compare with the withheld class column.
+## Study Data
 
-[Executed notebook](walkthrough.ipynb) · [Analysis code](analysis.py) · [Tests](test_analysis.py) · [Input](data.csv) · [Output](results.csv)
+[10x Genomics PBMCs, donor A](https://www.10xgenomics.com/datasets/fresh-68-k-pbm-cs-donor-a-1-standard-1-1-0) via [Scanpy](https://scanpy.readthedocs.io/en/stable/generated/scanpy.datasets.pbmc68k_reduced.html). Export of scanpy.datasets.pbmc68k_reduced().to_df() in Scanpy 1.12.6 with bulk_labels attached as label. The bundled matrix contains 700 cells and 765 preprocessed features.
 
-## Data and assumptions
+## Method
 
-Seed 107. Each row is a simulated cell with a truth label, nine marker genes and 111 background features. Every fifteenth cell has low depth. Results retain original cell IDs, a cluster index, inferred label, truth and two coordinates. Cluster IDs have no intrinsic ordering.
+Remove reference annotations before PCA. Cluster the first 20 components using k-means with 20 starts and seed 42. Compare partitions for k from 4 to 14 against the supplied labels.
 
-## Reproduce the example
+## Interpretation
 
-Use Python 3.12 in a virtual environment. Run these commands from the repository root. The script regenerates the example from its source and overwrites the two CSV files and chart.
+The labels are annotations from the same dataset. This is a within-donor sensitivity check and does not validate cell identities across donors.
+
+## Reproduce the analysis
+
+Use Python 3.12 in a virtual environment from the repository root. The included data are sufficient to regenerate results.csv and figure.png.
 
 ```bash
 python -m pip install -r requirements.txt
@@ -26,12 +30,8 @@ python analysis.py
 python -m pytest -q test_analysis.py
 ```
 
-The notebook uses the same functions. Open it with a Jupyter client using that environment. Small numerical differences can occur across platforms.
-
-## Interpretation limits
-
-The number of classes is known. The same marker sets shape the simulation and guide annotation, making this an optimistic test. Real studies require donor-aware validation and checks for mixed cell populations.
+The executed notebook uses the same analysis. Small numerical differences can occur across platforms.
 
 ---
 
-[Jitendra Singh, PhD, MBA](https://github.com/jitendrasinghphd) · AI-assisted portfolio example using synthetic data. No employer, patient or proprietary records.
+[Jitendra Singh, PhD, MBA](https://github.com/jitendrasinghphd) · AI-assisted portfolio analysis of published material.
