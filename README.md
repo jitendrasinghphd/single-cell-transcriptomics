@@ -1,5 +1,17 @@
 # Single-cell transcriptomics
 
+## Cell classification across donors
+
+**Can a model recognize cells from a donor it has never seen?** Logistic regression averaged 97.0% accuracy and 0.892 macro F1 across four held-out donors. A random forest averaged 93.0% accuracy but missed all 13 Schwann cells and all seven T cells.
+
+![Accuracy and rare cell performance across donors](donors.png)
+
+[Study design and results](DONORS.md) · [Classification code](classify.py) · [Confusion matrix](confusion.csv) · [Tests](test_donors.py)
+
+This analysis uses 8,569 human pancreatic cells from [GEO GSE84133](https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE84133). It measures agreement with study annotations. The separate analysis below examines clustering in blood cells.
+
+## PBMC clustering within one donor
+
 **Does choosing ten clusters recover ten reference labels?**
 
 Ten clusters gave an adjusted Rand index of **0.488**. Nine clusters gave **0.603**. Matching the number of reference labels did not maximize agreement.
